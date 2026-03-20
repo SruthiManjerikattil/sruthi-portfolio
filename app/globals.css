@@ -1,26 +1,62 @@
 @import "tailwindcss";
+@layer base{
+  :root{
+    --bg-primary:#ffffff;
+    --text-primary:#1e293b;
+    --color-light-hover: #fcf4ff;
+    --color-dark-hover: #2a004a;
+    --color-dark-theme: #11001f;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+    --font-outfit: "Outfit", sans-serif;
+    --font-ovo:"Ovo", serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --box-shadow-dark: 4px 4px 0 #000;
+    --box-shadow-light:4px 4px 0 #fff;
+  }
+
+  .dark{
+    --bg-primary: #0f172a;
+    --text-primary: #f8fafc;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-outfit {
+    font-family: "Outfit", sans-serif;
+  }
+  .font-ovo {
+    font-family: "Ovo", serif;
+  }
+  .text-light-hover {
+    color: var(--color-light-hover);
+  }
+  .text-dark-hover {
+    color: var(--color-dark-hover);
+  }
+  .text-dark-theme {
+    color: var(--color-dark-theme);
+  }
+  .shadow-dark{
+    box-shadow: var(--box-shadow-dark);
+  }
+  .shadow-light{
+    box-shadow: var(--box-shadow-light);
+  }
+  .hover\:shadow-dark:hover{
+    box-shadow: var(--box-shadow-dark);
+  }
+  .hover\:shadow-light:hover{
+    box-shadow: var(--box-shadow-light);
+  }
+  .grid-cols-auto{
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .dark{
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+  }
 }
+
+
